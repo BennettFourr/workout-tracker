@@ -66,6 +66,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 
@@ -214,9 +215,39 @@ private fun RestBar(draft: Draft, now: Long) {
     }
 }
 
+private enum class FieldKind { DECIMAL, INT, TIME }
+
+/** One input column of a set row. */
+private class SetField(
+    val header: String,
+    val width: Dp,
+    val kind: FieldKind,
+    val get: (DraftSet) -> String,
+    val put: (DraftSet, String) -> DraftSet,
+)
+
+private fun fieldsFor(type: ExerciseType, lb: Boolean): List<SetField> {
+    val u = unit(lb).uppercase()
+    fun weight(h: String) = SetField(h, 76.dp, FieldKind.DECIMAL, { it.weight }, { s, v -> s.copy(weight = v) })
+    val reps = SetField("REPS", 60.dp, FieldKind.INT, { it.reps }, { s, v -> s.copy(reps = v) })
+    val time = SetField("TIME", 76.dp, FieldKind.TIME, { it.time }, { s, v -> s.copy(time = v) })
+    val dist = SetField(distUnit(type, lb).uppercase(), 70.dp, FieldKind.DECIMAL, { it.distance }, { s, v -> s.copy(distance = v) })
+    return when (type) {
+        ExerciseType.WEIGHT_REPS -> listOf(weight(u), reps)
+        ExerciseType.REPS_ONLY -> listOf(reps)
+        ExerciseType.WEIGHTED_BODYWEIGHT -> listOf(weight("+$u"), reps)
+        ExerciseType.ASSISTED_BODYWEIGHT -> listOf(weight("−$u"), reps)
+        ExerciseType.DURATION -> listOf(time)
+        ExerciseType.DISTANCE_DURATION -> listOf(dist, time)
+        ExerciseType.WEIGHT_DISTANCE -> listOf(weight(u), dist)
+    }
+}
+
 @Composable
 private fun DraftExerciseCard(index: Int, de: DraftExercise, count: Int, lb: Boolean, onDone: () -> Unit) {
     val ex = Store.exercise(de.exerciseId)
+    val type = ex.type
+    val fields = remember(type, lb) { fieldsFor(type, lb) }
     val prev = remember(de.exerciseId, Store.data.workouts) { Store.lastSets(de.exerciseId) }
     var menu by remember { mutableStateOf(false) }
 
@@ -250,9 +281,10 @@ private fun DraftExerciseCard(index: Int, de: DraftExercise, count: Int, lb: Boo
                 val st = MaterialTheme.typography.labelMedium
                 Text("SET", style = st, modifier = Modifier.width(36.dp), textAlign = TextAlign.Center)
                 Text("PREVIOUS", style = st, modifier = Modifier.weight(1f), textAlign = TextAlign.Center)
-                Text(unit(lb).uppercase(), style = st, modifier = Modifier.width(76.dp), textAlign = TextAlign.Center)
-                Spacer(Modifier.width(8.dp))
-                Text("REPS", style = st, modifier = Modifier.width(60.dp), textAlign = TextAlign.Center)
+                fields.forEachIndexed { i, f ->
+                    if (i > 0) Spacer(Modifier.width(8.dp))
+                    Text(f.header, style = st, modifier = Modifier.width(f.width), textAlign = TextAlign.Center)
+                }
                 Spacer(Modifier.width(48.dp))
             }
             de.sets.forEachIndexed { si, set ->
@@ -260,8 +292,10 @@ private fun DraftExerciseCard(index: Int, de: DraftExercise, count: Int, lb: Boo
                 SetRow(
                     number = si + 1,
                     set = set,
-                    prevWeight = p?.let { fmtWeight(it.weightKg, lb) },
-                    prevReps = p?.reps?.toString(),
+                    type = type,
+                    fields = fields,
+                    prevText = p?.let { fmtSet(it, type, lb, withUnit = false) },
+                    prevDraft = p?.let { loggedToDraft(it, type, lb) },
                     onChange = { ns -> editThis { e -> e.copy(sets = e.sets.mapIndexed { i, s -> if (i == si) ns else s }) } },
                     onDelete = { editThis { e -> e.copy(sets = e.sets.filterIndexed { i, _ -> i != si }) } },
                     onDone = onDone,
@@ -271,7 +305,7 @@ private fun DraftExerciseCard(index: Int, de: DraftExercise, count: Int, lb: Boo
                 onClick = {
                     editThis { e ->
                         val last = e.sets.lastOrNull()
-                        e.copy(sets = e.sets + DraftSet(last?.weight ?: "", last?.reps ?: ""))
+                        e.copy(sets = e.sets + (last?.copy(done = false) ?: DraftSet()))
                     }
                 },
                 modifier = Modifier.fillMaxWidth(),
@@ -284,8 +318,10 @@ private fun DraftExerciseCard(index: Int, de: DraftExercise, count: Int, lb: Boo
 private fun SetRow(
     number: Int,
     set: DraftSet,
-    prevWeight: String?,
-    prevReps: String?,
+    type: ExerciseType,
+    fields: List<SetField>,
+    prevText: String?,
+    prevDraft: DraftSet?,
     onChange: (DraftSet) -> Unit,
     onDelete: () -> Unit,
     onDone: () -> Unit,
@@ -308,25 +344,31 @@ private fun SetRow(
             }
         }
         Text(
-            if (prevWeight != null && prevReps != null) "$prevWeight × $prevReps" else "–",
-            style = MaterialTheme.typography.bodyMedium,
+            prevText ?: "–",
+            style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
+            maxLines = 2,
             modifier = Modifier.weight(1f),
         )
-        NumField(set.weight, prevWeight ?: "", decimal = true, modifier = Modifier.width(76.dp)) { onChange(set.copy(weight = it)) }
-        Spacer(Modifier.width(8.dp))
-        NumField(set.reps, prevReps ?: "", decimal = false, modifier = Modifier.width(60.dp)) { onChange(set.copy(reps = it)) }
+        fields.forEachIndexed { i, f ->
+            if (i > 0) Spacer(Modifier.width(8.dp))
+            val hint = prevDraft?.let(f.get)?.takeIf { it.isNotEmpty() } ?: if (f.kind == FieldKind.TIME) "m:ss" else ""
+            NumField(
+                f.get(set), hint, decimal = f.kind == FieldKind.DECIMAL, time = f.kind == FieldKind.TIME,
+                modifier = Modifier.width(f.width),
+            ) { onChange(f.put(set, it)) }
+        }
         IconButton(
             onClick = {
                 if (set.done) {
                     onChange(set.copy(done = false))
                 } else {
                     // Empty fields take last time's values, like tapping the "previous" hint.
-                    val w = set.weight.ifBlank { prevWeight ?: "" }
-                    val r = set.reps.ifBlank { prevReps ?: "" }
-                    if (r.toIntOrNull() != null) {
-                        onChange(set.copy(weight = w, reps = r, done = true))
+                    var filled = set
+                    if (prevDraft != null) for (f in fields) if (f.get(filled).isBlank()) filled = f.put(filled, f.get(prevDraft))
+                    if (canComplete(filled, type)) {
+                        onChange(filled.copy(done = true))
                         onDone()
                     }
                 }
@@ -338,15 +380,16 @@ private fun SetRow(
 }
 
 @Composable
-fun NumField(value: String, placeholder: String, decimal: Boolean, modifier: Modifier = Modifier, onChange: (String) -> Unit) {
+fun NumField(value: String, placeholder: String, decimal: Boolean, modifier: Modifier = Modifier, time: Boolean = false, onChange: (String) -> Unit) {
     val style = MaterialTheme.typography.bodyLarge.copy(color = MaterialTheme.colorScheme.onSurface, textAlign = TextAlign.Center)
     BasicTextField(
         value = value,
-        onValueChange = { v -> onChange(v.filter { it.isDigit() || (decimal && (it == '.' || it == ',')) }.take(7)) },
+        onValueChange = { v -> onChange(v.filter { it.isDigit() || (decimal && (it == '.' || it == ',')) || (time && (it == ':' || it == '.')) }.take(8)) },
         singleLine = true,
         textStyle = style,
         cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
-        keyboardOptions = KeyboardOptions(keyboardType = if (decimal) KeyboardType.Decimal else KeyboardType.Number),
+        // Number pads have no ':' key, so time fields accept '.' too ("1.30" is read as 1:30).
+        keyboardOptions = KeyboardOptions(keyboardType = if (decimal || time) KeyboardType.Decimal else KeyboardType.Number),
         modifier = modifier.height(40.dp).background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(8.dp)),
         decorationBox = { inner ->
             Box(Modifier.fillMaxSize().padding(horizontal = 6.dp), contentAlignment = Alignment.Center) {

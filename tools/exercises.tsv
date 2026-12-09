@@ -1,0 +1,426 @@
+# id	name	primary	secondary	equipment	type	aliases
+21s_bicep_curl	21s Bicep Curl	Biceps	Forearms	Barbell	weight_reps	
+ab_scissors	Ab Scissors	Abdominals		None	reps_only	
+ab_wheel_rollout	Ab Wheel	Abdominals		Other	reps_only	Ab Wheel Rollout
+aerobics	Aerobics	Cardio		None	duration	
+air_bike	Air Bike	Cardio		Machine	distance_duration	
+arnold_press_dumbbell	Arnold Press (Dumbbell)	Shoulders	Triceps	Dumbbell	weight_reps	
+around_the_world	Around The World	Chest	Upper Back, Shoulders	Dumbbell	weight_reps	
+assisted_pistol_squats	Assisted Pistol Squats	Quadriceps	Hamstrings, Glutes	None	reps_only	
+back_extension_hyperextension	Back Extension (Hyperextension)	Lower Back	Glutes, Hamstrings	None	reps_only	
+back_extension_machine	Back Extension (Machine)	Lower Back	Glutes, Hamstrings	Machine	weight_reps	
+back_extension_weighted_hyperextension	Back Extension (Weighted Hyperextension)	Lower Back	Glutes, Hamstrings	Plate	weighted_bodyweight	
+ball_slams	Ball Slams	Full Body		Other	weight_reps	
+band_pullaparts	Band Pullaparts	Shoulders		Resistance Band	reps_only	
+battle_ropes	Battle Ropes	Cardio		Machine	duration	
+behind_the_back_bicep_wrist_curl_barbell	Behind the Back Bicep Wrist Curl (Barbell)	Forearms		Barbell	weight_reps	
+belt_squat_machine	Belt Squat (Machine)	Quadriceps	Glutes	Machine	weight_reps	
+bench_dip	Bench Dip	Triceps		Other	reps_only	
+bench_press	Bench Press (Barbell)	Chest	Triceps, Shoulders	Barbell	weight_reps	Bench Press
+bench_press_cable	Bench Press (Cable)	Chest	Triceps, Shoulders	Cable	weight_reps	
+dumbbell_bench_press	Bench Press (Dumbbell)	Chest	Triceps, Shoulders	Dumbbell	weight_reps	Dumbbell Bench Press
+bench_press_smith_machine	Bench Press (Smith Machine)	Chest	Triceps, Shoulders	Smith Machine	weight_reps	
+close_grip_bench_press	Bench Press - Close Grip (Barbell)	Triceps		Barbell	weight_reps	Close-Grip Bench Press
+bench_press_wide_grip_barbell	Bench Press - Wide Grip (Barbell)	Chest	Triceps, Shoulders	Barbell	weight_reps	
+bent_over_row_band	Bent Over Row (Band)	Upper Back	Biceps	Resistance Band	reps_only	
+barbell_row	Bent Over Row (Barbell)	Upper Back	Biceps	Barbell	weight_reps	Barbell Row
+bent_over_row_dumbbell	Bent Over Row (Dumbbell)	Upper Back	Biceps	Dumbbell	weight_reps	
+barbell_curl	Bicep Curl (Barbell)	Biceps	Forearms	Barbell	weight_reps	Barbell Curl
+bicep_curl_cable	Bicep Curl (Cable)	Biceps	Forearms	Cable	weight_reps	
+dumbbell_curl	Bicep Curl (Dumbbell)	Biceps	Forearms	Dumbbell	weight_reps	Dumbbell Curl
+bicep_curl_machine	Bicep Curl (Machine)	Biceps	Forearms	Machine	weight_reps	
+bicep_curl_suspension	Bicep Curl (Suspension)	Biceps	Forearms	Suspension Band	reps_only	
+bicycle_crunch	Bicycle Crunch	Abdominals	Hip Flexors	None	reps_only	
+bicycle_crunch_raised_legs	Bicycle Crunch Raised Legs	Abdominals	Hip Flexors	None	reps_only	
+bird_dog	Bird Dog	Glutes		None	reps_only	
+box_jump	Box Jump	Quadriceps	Hamstrings, Glutes, Calves	Other	reps_only	
+box_squat_barbell	Box Squat (Barbell)	Quadriceps	Hamstrings, Glutes	Barbell	weight_reps	
+boxing	Boxing	Cardio		None	duration	
+bulgarian_split_squat	Bulgarian Split Squat	Quadriceps	Glutes, Hamstrings	Dumbbell	weight_reps	
+burpee	Burpee	Full Body		None	reps_only	
+burpee_over_the_bar	Burpee Over the Bar	Full Body		None	reps_only	
+butterfly_pec_deck	Butterfly (Pec Deck)	Chest	Shoulders	Machine	weight_reps	
+cable_core_palloff_press	Cable Core Palloff Press	Abdominals		Cable	weight_reps	
+cable_crunch	Cable Crunch	Abdominals	Hip Flexors	Cable	weight_reps	
+cable_crossover	Cable Fly Crossovers	Chest	Shoulders	Cable	weight_reps	Cable Crossover
+cable_pull_through	Cable Pull Through	Glutes		Cable	weight_reps	
+cable_twist_down_to_up	Cable Twist (Down to up)	Abdominals		Cable	weight_reps	
+cable_twist_up_to_down	Cable Twist (Up to down)	Abdominals		Cable	weight_reps	
+calf_extension_machine	Calf Extension (Machine)	Calves		Machine	weight_reps	
+calf_press_machine	Calf Press (Machine)	Calves		Machine	weight_reps	
+dip	Chest Dip	Chest	Triceps	None	reps_only	Dip
+chest_dip_assisted	Chest Dip (Assisted)	Chest	Triceps, Shoulders	Machine	assisted_bodyweight	
+chest_dip_weighted	Chest Dip (Weighted)	Chest	Triceps	Plate	weighted_bodyweight	
+chest_fly_band	Chest Fly (Band)	Chest	Shoulders	Resistance Band	reps_only	
+chest_fly	Chest Fly (Dumbbell)	Chest	Shoulders	Dumbbell	weight_reps	Chest Fly
+chest_fly_machine	Chest Fly (Machine)	Chest	Shoulders	Machine	weight_reps	
+chest_fly_suspension	Chest Fly (Suspension)	Chest	Shoulders	Suspension Band	reps_only	
+chest_press_band	Chest Press (Band)	Chest	Triceps, Shoulders	Resistance Band	reps_only	
+chest_press_machine	Chest Press (Machine)	Chest	Triceps, Shoulders	Machine	weight_reps	
+chest_supported_incline_row_dumbbell	Chest Supported Incline Row (Dumbbell)	Upper Back	Biceps	Dumbbell	weight_reps	
+chest_supported_reverse_fly_dumbbell	Chest Supported Reverse Fly (Dumbbell)	Upper Back	Shoulders	Dumbbell	weight_reps	
+chest_supported_y_raise_dumbbell	Chest Supported Y Raise (Dumbbell)	Shoulders	Traps	Dumbbell	weight_reps	
+chin_up	Chin Up	Lats	Upper Back, Biceps	None	reps_only	Chin-up
+chin_up_assisted	Chin Up (Assisted)	Lats	Upper Back, Biceps	Machine	assisted_bodyweight	
+chin_up_weighted	Chin Up (Weighted)	Lats	Upper Back, Biceps	Plate	weighted_bodyweight	
+clamshell	Clamshell	Glutes		Resistance Band	reps_only	
+clap_push_ups	Clap Push Ups	Chest	Triceps, Shoulders	None	reps_only	
+clean	Clean	Full Body	Glutes, Hamstrings, Shoulders	Barbell	weight_reps	
+clean_and_jerk	Clean and Jerk	Full Body	Glutes, Hamstrings, Shoulders	Barbell	weight_reps	
+clean_and_press	Clean and Press	Full Body	Glutes, Hamstrings, Shoulders	Barbell	weight_reps	
+clean_pull	Clean Pull	Full Body	Glutes, Hamstrings, Shoulders	Barbell	weight_reps	
+climbing	Climbing	Cardio		None	duration	
+concentration_curl	Concentration Curl	Biceps	Forearms	Dumbbell	weight_reps	
+cross_body_hammer_curl	Cross Body Hammer Curl	Biceps	Forearms	Dumbbell	weight_reps	
+crunch	Crunch	Abdominals	Hip Flexors	None	reps_only	
+crunch_machine	Crunch (Machine)	Abdominals	Hip Flexors	Machine	weight_reps	
+crunch_weighted	Crunch (Weighted)	Abdominals	Hip Flexors	None	weight_reps	
+curtsy_lunge_dumbbell	Curtsy Lunge (Dumbbell)	Quadriceps	Glutes	Dumbbell	weight_reps	
+cycling	Cycling	Cardio		Machine	distance_duration	
+dead_bug	Dead Bug	Abdominals		None	reps_only	
+dead_hang	Dead Hang	Upper Back		None	duration	
+deadlift_band	Deadlift (Band)	Hamstrings	Quadriceps, Lower Back, Glutes	Resistance Band	reps_only	
+deadlift	Deadlift (Barbell)	Hamstrings	Quadriceps, Lower Back, Glutes	Barbell	weight_reps	Deadlift
+deadlift_dumbbell	Deadlift (Dumbbell)	Hamstrings	Quadriceps, Lower Back, Glutes	Dumbbell	weight_reps	
+deadlift_smith_machine	Deadlift (Smith Machine)	Hamstrings	Quadriceps, Lower Back, Glutes	Smith Machine	weight_reps	
+deadlift_trap_bar	Deadlift (Trap Bar)	Hamstrings	Quadriceps, Lower Back, Glutes	Barbell	weight_reps	
+deadlift_high_pull	Deadlift High Pull	Full Body		Barbell	weight_reps	
+decline_bench_press_barbell	Decline Bench Press (Barbell)	Chest	Triceps	Barbell	weight_reps	
+decline_bench_press_dumbbell	Decline Bench Press (Dumbbell)	Chest	Triceps	Dumbbell	weight_reps	
+decline_bench_press_machine	Decline Bench Press (Machine)	Chest	Triceps	Machine	weight_reps	
+decline_bench_press_smith_machine	Decline Bench Press (Smith Machine)	Chest	Triceps	Smith Machine	weight_reps	
+decline_chest_fly_dumbbell	Decline Chest Fly (Dumbbell)	Chest	Shoulders	Dumbbell	weight_reps	
+decline_crunch	Decline Crunch	Abdominals	Hip Flexors	None	reps_only	
+decline_crunch_weighted	Decline Crunch (Weighted)	Abdominals	Hip Flexors	None	weight_reps	
+decline_push_up	Decline Push Up	Chest	Shoulders, Triceps	Other	reps_only	
+diamond_push_up	Diamond Push Up	Triceps	Chest	None	reps_only	
+downward_dog	Downward Dog	Full Body		None	duration	
+drag_curl	Drag Curl	Biceps	Forearms	Barbell	weight_reps	
+dragon_flag	Dragon Flag	Abdominals		None	reps_only	
+dragonfly	Dragonfly	Abdominals		None	reps_only	
+dumbbell_row	Dumbbell Row	Upper Back	Biceps	Dumbbell	weight_reps	
+dumbbell_snatch	Dumbbell Snatch	Full Body	Glutes, Hamstrings, Shoulders	Dumbbell	weight_reps	
+dumbbell_squeeze_press	Dumbbell Squeeze Press	Chest		Dumbbell	weight_reps	
+dumbbell_step_up	Dumbbell Step Up	Quadriceps	Glutes, Hamstrings	Dumbbell	weight_reps	
+elbow_to_knee	Elbow to Knee	Abdominals		None	reps_only	
+elliptical_trainer	Elliptical Trainer	Cardio		Machine	distance_duration	
+ez_bar_biceps_curl	EZ Bar Biceps Curl	Biceps	Forearms	Barbell	weight_reps	
+face_pull	Face Pull	Shoulders		Cable	weight_reps	
+farmers_walk	Farmers Walk	Full Body		Other	weight_distance	
+fire_hydrants	Fire Hydrants	Glutes		None	reps_only	
+floor_press_barbell	Floor Press (Barbell)	Chest	Triceps, Shoulders	Barbell	weight_reps	
+floor_press_dumbbell	Floor Press (Dumbbell)	Chest	Triceps, Shoulders	Dumbbell	weight_reps	
+floor_triceps_dip	Floor Triceps Dip	Triceps		None	reps_only	
+flutter_kicks	Flutter Kicks	Abdominals		None	reps_only	
+frog_jumps	Frog Jumps	Full Body		None	reps_only	
+frog_pumps_dumbbell	Frog Pumps (Dumbbell)	Glutes		Dumbbell	weight_reps	
+front_lever_hold	Front Lever Hold	Abdominals		None	duration	
+front_lever_raise	Front Lever Raise	Abdominals		None	reps_only	
+front_raise_band	Front Raise (Band)	Shoulders	Traps	Resistance Band	reps_only	
+front_raise_barbell	Front Raise (Barbell)	Shoulders	Traps	Barbell	weight_reps	
+front_raise_cable	Front Raise (Cable)	Shoulders	Traps	Cable	weight_reps	
+front_raise_dumbbell	Front Raise (Dumbbell)	Shoulders	Traps	Dumbbell	weight_reps	
+front_raise_suspension	Front Raise (Suspension)	Shoulders	Traps	Suspension Band	reps_only	
+front_squat	Front Squat	Quadriceps	Hamstrings, Glutes	Barbell	weight_reps	
+full_squat	Full Squat	Quadriceps	Hamstrings, Glutes	Barbell	weight_reps	
+glute_bridge	Glute Bridge	Glutes	Hamstrings	None	reps_only	
+glute_ham_raise	Glute Ham Raise	Hamstrings		None	reps_only	
+glute_kickback_machine	Glute Kickback (Machine)	Glutes	Hamstrings	Machine	weight_reps	
+glute_kickback_on_floor	Glute Kickback on Floor	Glutes	Hamstrings	None	reps_only	
+goblet_squat	Goblet Squat	Quadriceps	Hamstrings, Glutes	Dumbbell	weight_reps	
+good_morning_barbell	Good Morning (Barbell)	Hamstrings	Lower Back, Glutes	Barbell	weight_reps	
+gorilla_row_kettlebell	Gorilla Row (Kettlebell)	Upper Back	Biceps	Kettlebell	weight_reps	
+hack_squat	Hack Squat	Quadriceps	Hamstrings, Glutes	Barbell	weight_reps	
+hack_squat_machine	Hack Squat (Machine)	Quadriceps	Glutes, Hamstrings	Machine	weight_reps	
+hammer_curl_band	Hammer Curl (Band)	Biceps	Forearms	Resistance Band	reps_only	
+hammer_curl_cable	Hammer Curl (Cable)	Biceps	Forearms	Cable	weight_reps	
+hammer_curl	Hammer Curl (Dumbbell)	Biceps	Forearms	Dumbbell	weight_reps	Hammer Curl
+handstand_hold	Handstand Hold	Full Body		None	duration	
+handstand_push_up	Handstand Push Up	Shoulders	Triceps	None	reps_only	
+hang_clean	Hang Clean	Full Body	Glutes, Hamstrings, Shoulders	Barbell	weight_reps	
+hang_snatch	Hang Snatch	Full Body	Glutes, Hamstrings, Shoulders	Barbell	weight_reps	
+hanging_knee_raise	Hanging Knee Raise	Abdominals	Hip Flexors	None	reps_only	
+hanging_leg_raise	Hanging Leg Raise	Abdominals	Hip Flexors	None	reps_only	
+heel_taps	Heel Taps	Abdominals		None	reps_only	
+hex_press_dumbbell	Hex Press (Dumbbell)	Chest	Triceps	Dumbbell	weight_reps	
+high_knee_skips	High Knee Skips	Quadriceps		None	reps_only	
+high_knees	High Knees	Glutes		None	reps_only	
+hiit	HIIT	Cardio		None	duration	
+hiking	Hiking	Cardio		None	distance_duration	
+hip_abduction_cable	Hip Abduction (Cable)	Abductors	Glutes	Cable	weight_reps	
+hip_abduction_machine	Hip Abduction (Machine)	Abductors		Machine	weight_reps	
+hip_adduction_cable	Hip Adduction (Cable)	Adductors		Cable	weight_reps	
+hip_adduction_machine	Hip Adduction (Machine)	Adductors		Machine	weight_reps	
+hip_thrust_bodyweight	Hip Thrust	Glutes	Hamstrings	None	reps_only	
+hip_thrust	Hip Thrust (Barbell)	Glutes	Hamstrings	Barbell	weight_reps	Hip Thrust
+hip_thrust_machine	Hip Thrust (Machine)	Glutes	Hamstrings	Machine	weight_reps	
+hip_thrust_smith_machine	Hip Thrust (Smith Machine)	Glutes	Hamstrings	Smith Machine	weight_reps	
+hollow_body_hold	Hollow Body Hold	Abdominals		None	duration	
+hollow_rock	Hollow Rock	Abdominals		None	reps_only	
+incline_bench_press	Incline Bench Press (Barbell)	Chest	Triceps, Shoulders	Barbell	weight_reps	Incline Bench Press
+incline_dumbbell_press	Incline Bench Press (Dumbbell)	Chest	Triceps, Shoulders	Dumbbell	weight_reps	Incline Dumbbell Press
+incline_bench_press_smith_machine	Incline Bench Press (Smith Machine)	Chest	Triceps, Shoulders	Smith Machine	weight_reps	
+incline_chest_fly_cable	Incline Chest Fly (Cable)	Chest	Shoulders	Cable	weight_reps	
+incline_chest_fly_dumbbell	Incline Chest Fly (Dumbbell)	Chest	Shoulders	Dumbbell	weight_reps	
+incline_chest_press_machine	Incline Chest Press (Machine)	Chest	Triceps, Shoulders	Machine	weight_reps	
+incline_push_ups	Incline Push Ups	Chest	Triceps, Shoulders	None	reps_only	
+inverted_row	Inverted Row	Upper Back	Biceps	None	reps_only	
+iso_lateral_chest_press_machine	Iso-Lateral Chest Press (Machine)	Chest	Triceps, Shoulders	Machine	weight_reps	
+iso_lateral_high_row_machine	Iso-Lateral High Row (Machine)	Lats	Biceps	Machine	weight_reps	
+iso_lateral_low_row	Iso-Lateral Low Row	Lats	Upper Back	Machine	weight_reps	
+iso_lateral_row_machine	Iso-Lateral Row (Machine)	Lats	Biceps	Machine	weight_reps	
+jack_knife_suspension	Jack Knife (Suspension)	Abdominals		Suspension Band	reps_only	
+jackknife_sit_up	Jackknife Sit Up	Abdominals	Hip Flexors	None	reps_only	
+jm_press_barbell	JM Press (Barbell)	Triceps		Barbell	weight_reps	
+jump_rope	Jump Rope	Cardio		Other	duration	
+jump_shrug	Jump Shrug	Full Body	Neck	Barbell	weight_reps	
+jump_squat	Jump Squat	Quadriceps	Hamstrings, Glutes	None	reps_only	
+jumping_jack	Jumping Jack	Full Body		None	reps_only	
+jumping_lunge	Jumping Lunge	Quadriceps	Hamstrings, Glutes	None	reps_only	
+kettlebell_clean	Kettlebell Clean	Full Body	Glutes, Hamstrings, Shoulders	Kettlebell	weight_reps	
+kettlebell_curl	Kettlebell Curl	Biceps	Forearms	Kettlebell	weight_reps	
+kettlebell_goblet_squat	Kettlebell Goblet Squat	Quadriceps	Glutes, Hamstrings	Kettlebell	weight_reps	
+kettlebell_high_pull	Kettlebell High Pull	Full Body	Traps	Kettlebell	weight_reps	
+kettlebell_shoulder_press	Kettlebell Shoulder Press	Full Body	Triceps	Kettlebell	weight_reps	
+kettlebell_snatch	Kettlebell Snatch	Full Body	Glutes, Hamstrings, Shoulders	Kettlebell	weight_reps	
+kettlebell_swing	Kettlebell Swing	Full Body	Glutes, Hamstrings, Shoulders	Kettlebell	weight_reps	
+kettlebell_turkish_get_up	Kettlebell Turkish Get Up	Full Body		Kettlebell	weight_reps	
+kipping_pull_up	Kipping Pull Up	Lats	Upper Back	None	reps_only	
+knee_raise_parallel_bars	Knee Raise Parallel Bars	Abdominals	Hip Flexors	None	reps_only	
+kneeling_pulldown_band	Kneeling Pulldown (Band)	Lats	Biceps	Resistance Band	reps_only	
+kneeling_push_up	Kneeling Push Up	Chest	Triceps, Shoulders	None	reps_only	
+l_sit_hold	L-Sit Hold	Abdominals		None	duration	
+landmine_180	Landmine 180	Abdominals		Barbell	weight_reps	
+landmine_row	Landmine Row	Upper Back	Lats	Barbell	weight_reps	
+landmine_squat_and_press	Landmine Squat and Press	Full Body		Barbell	weight_reps	
+lat_pulldown_band	Lat Pulldown (Band)	Lats	Biceps	Resistance Band	reps_only	
+lat_pulldown	Lat Pulldown (Cable)	Lats	Biceps	Cable	weight_reps	Lat Pulldown
+lat_pulldown_machine	Lat Pulldown (Machine)	Lats	Biceps	Machine	weight_reps	
+lat_pulldown_close_grip_cable	Lat Pulldown - Close Grip (Cable)	Lats	Biceps	Cable	weight_reps	
+lat_pulldown_wide_grip_cable	Lat Pulldown - Wide Grip (Cable)	Lats	Biceps, Upper Back	Cable	weight_reps	
+lateral_band_walks	Lateral Band Walks	Glutes		Resistance Band	reps_only	
+lateral_box_jump	Lateral Box Jump	Quadriceps		Other	reps_only	
+lateral_leg_raises	Lateral Leg Raises	Glutes		None	reps_only	
+lateral_lunge	Lateral Lunge	Quadriceps	Hamstrings, Glutes	None	reps_only	
+lateral_raise_band	Lateral Raise (Band)	Shoulders	Traps	Resistance Band	reps_only	
+lateral_raise_cable	Lateral Raise (Cable)	Shoulders	Traps	Cable	weight_reps	
+lateral_raise	Lateral Raise (Dumbbell)	Shoulders	Traps	Dumbbell	weight_reps	Lateral Raise
+lateral_raise_machine	Lateral Raise (Machine)	Shoulders	Traps	Machine	weight_reps	
+lateral_squat	Lateral Squat	Quadriceps	Hamstrings, Glutes	None	reps_only	
+leg_extension	Leg Extension (Machine)	Quadriceps		Machine	weight_reps	Leg Extension
+leg_press	Leg Press (Machine)	Quadriceps	Glutes, Hamstrings	Machine	weight_reps	Leg Press
+leg_press_horizontal_machine	Leg Press Horizontal (Machine)	Quadriceps	Hamstrings, Glutes	Machine	weight_reps	
+leg_raise_parallel_bars	Leg Raise Parallel Bars	Abdominals	Hip Flexors	None	reps_only	
+low_cable_fly_crossovers	Low Cable Fly Crossovers	Chest	Shoulders	Cable	weight_reps	
+low_row_suspension	Low Row (Suspension)	Upper Back	Biceps	Suspension Band	reps_only	
+lunge	Lunge	Quadriceps	Hamstrings, Glutes	None	reps_only	
+lunge_barbell	Lunge (Barbell)	Quadriceps	Hamstrings, Glutes	Barbell	weight_reps	
+lunge_dumbbell	Lunge (Dumbbell)	Quadriceps	Hamstrings, Glutes	Dumbbell	weight_reps	
+lying_knee_raise	Lying Knee Raise	Abdominals	Hip Flexors	None	reps_only	
+leg_curl	Lying Leg Curl (Machine)	Hamstrings	Calves	Machine	weight_reps	Leg Curl
+lying_leg_raise	Lying Leg Raise	Abdominals	Hip Flexors	None	reps_only	
+lying_neck_curls	Lying Neck Curls	Neck		None	reps_only	
+lying_neck_curls_weighted	Lying Neck Curls (Weighted)	Neck		Plate	weight_reps	
+lying_neck_extension	Lying Neck Extension	Neck		None	reps_only	
+lying_neck_extension_weighted	Lying Neck Extension (Weighted)	Neck		Plate	weight_reps	
+meadows_rows_barbell	Meadows Rows (Barbell)	Upper Back	Biceps	Barbell	weight_reps	
+mountain_climber	Mountain Climber	Full Body		None	reps_only	
+muscle_up	Muscle Up	Full Body		None	reps_only	
+negative_pull_up	Negative Pull Up	Lats	Biceps	None	reps_only	
+nordic_hamstrings_curls	Nordic Hamstrings Curls	Hamstrings	Glutes	None	reps_only	
+oblique_crunch	Oblique Crunch	Abdominals	Hip Flexors	None	reps_only	
+one_arm_push_up	One Arm Push Up	Full Body		None	reps_only	
+overhead_carry_dumbbell	Overhead Carry (Dumbbell)	Shoulders	Abdominals	Dumbbell	weight_distance	
+overhead_curl_cable	Overhead Curl (Cable)	Biceps	Forearms	Cable	weight_reps	
+overhead_dumbbell_lunge	Overhead Dumbbell Lunge	Quadriceps	Hamstrings, Glutes	Dumbbell	weight_reps	
+overhead_press	Overhead Press (Barbell)	Shoulders	Triceps	Barbell	weight_reps	Overhead Press
+overhead_press_dumbbell	Overhead Press (Dumbbell)	Shoulders	Triceps	Dumbbell	weight_reps	
+overhead_press_smith_machine	Overhead Press (Smith Machine)	Shoulders	Triceps	Smith Machine	weight_reps	
+overhead_squat	Overhead Squat	Full Body		Barbell	weight_reps	
+pause_squat_barbell	Pause Squat (Barbell)	Quadriceps	Glutes, Hamstrings	Barbell	weight_reps	
+pendlay_row_barbell	Pendlay Row (Barbell)	Upper Back	Biceps	Barbell	weight_reps	
+pendulum_squat_machine	Pendulum Squat (Machine)	Quadriceps	Glutes, Calves	Machine	weight_reps	
+pike_pushup	Pike Pushup	Triceps	Shoulders	None	reps_only	
+pilates	Pilates	Full Body		None	duration	
+pinwheel_curl_dumbbell	Pinwheel Curl (Dumbbell)	Biceps	Forearms	Dumbbell	weight_reps	
+pistol_squat	Pistol Squat	Quadriceps	Hamstrings, Glutes, Calves	None	reps_only	
+plank	Plank	Abdominals		None	duration	
+plank_weighted	Plank (Weighted)	Abdominals		Plate	duration	
+plank_pushup	Plank Pushup	Chest	Abdominals	None	reps_only	
+plate_curl	Plate Curl	Biceps	Forearms	Plate	weight_reps	
+plate_front_raise	Plate Front Raise	Shoulders	Traps	Plate	weight_reps	
+plate_press	Plate Press	Chest		Plate	weight_reps	
+plate_squeeze_svend_press	Plate Squeeze (Svend Press)	Chest		Plate	weight_reps	
+power_clean	Power Clean	Full Body	Glutes, Hamstrings, Shoulders	Barbell	weight_reps	
+power_snatch	Power Snatch	Full Body	Glutes, Hamstrings, Shoulders	Barbell	weight_reps	
+preacher_curl	Preacher Curl (Barbell)	Biceps	Forearms	Barbell	weight_reps	Preacher Curl
+preacher_curl_dumbbell	Preacher Curl (Dumbbell)	Biceps	Forearms	Dumbbell	weight_reps	
+preacher_curl_machine	Preacher Curl (Machine)	Biceps	Forearms	Machine	weight_reps	
+press_under	Press Under	Full Body		Barbell	weight_reps	
+pull_up	Pull Up	Lats	Upper Back	None	reps_only	Pull-up
+pull_up_assisted	Pull Up (Assisted)	Lats	Upper Back	Machine	assisted_bodyweight	
+pull_up_band	Pull Up (Band)	Lats	Upper Back	Resistance Band	assisted_bodyweight	
+pull_up_weighted	Pull Up (Weighted)	Lats	Upper Back	Plate	weighted_bodyweight	
+pullover_dumbbell	Pullover (Dumbbell)	Chest		Dumbbell	weight_reps	
+pullover_machine	Pullover (Machine)	Chest	Lats	Machine	weight_reps	
+push_press	Push Press	Shoulders	Triceps	Barbell	weight_reps	
+push_up	Push Up	Chest	Triceps, Shoulders	None	reps_only	Push-up
+push_up_weighted	Push Up (Weighted)	Chest	Triceps, Shoulders	Plate	weighted_bodyweight	
+push_up_close_grip	Push Up - Close Grip	Chest	Triceps, Shoulders	None	reps_only	
+rack_pull	Rack Pull	Lower Back	Glutes, Quadriceps, Hamstrings	Barbell	weight_reps	
+rear_delt_reverse_fly_cable	Rear Delt Reverse Fly (Cable)	Upper Back	Shoulders	Cable	weight_reps	
+rear_delt_fly	Rear Delt Reverse Fly (Dumbbell)	Upper Back	Shoulders	Dumbbell	weight_reps	Rear Delt Fly
+rear_delt_reverse_fly_machine	Rear Delt Reverse Fly (Machine)	Upper Back	Shoulders	Machine	weight_reps	
+renegade_row_dumbbell	Renegade Row (Dumbbell)	Upper Back	Biceps	Dumbbell	weight_reps	
+reverse_crunch	Reverse Crunch	Abdominals	Hip Flexors	None	reps_only	
+reverse_curl_barbell	Reverse Curl (Barbell)	Biceps	Forearms	Barbell	weight_reps	
+reverse_curl_cable	Reverse Curl (Cable)	Biceps	Forearms	Cable	weight_reps	
+reverse_curl_dumbbell	Reverse Curl (Dumbbell)	Biceps	Forearms	Dumbbell	weight_reps	
+reverse_fly_single_arm_cable	Reverse Fly Single Arm (Cable)	Upper Back	Shoulders	Cable	weight_reps	
+reverse_grip_concentration_curl	Reverse Grip Concentration Curl	Biceps	Forearms	Dumbbell	weight_reps	
+reverse_grip_lat_pulldown_cable	Reverse Grip Lat Pulldown (Cable)	Upper Back	Biceps	Cable	weight_reps	
+reverse_hyperextension	Reverse Hyperextension	Glutes	Hamstrings	Machine	weight_reps	
+reverse_lunge	Reverse Lunge	Quadriceps	Hamstrings, Glutes	None	reps_only	
+reverse_lunge_barbell	Reverse Lunge (Barbell)	Quadriceps	Hamstrings, Glutes	Barbell	weight_reps	
+reverse_lunge_dumbbell	Reverse Lunge (Dumbbell)	Quadriceps	Glutes, Hamstrings	Dumbbell	weight_reps	
+reverse_plank	Reverse Plank	Abdominals		None	duration	
+ring_dips	Ring Dips	Triceps		None	reps_only	
+romanian_deadlift	Romanian Deadlift (Barbell)	Hamstrings	Glutes	Barbell	weight_reps	Romanian Deadlift
+romanian_deadlift_dumbbell	Romanian Deadlift (Dumbbell)	Hamstrings	Glutes	Dumbbell	weight_reps	
+rope_cable_curl	Rope Cable Curl	Biceps	Forearms	Cable	weight_reps	
+rope_straight_arm_pulldown	Rope Straight Arm Pulldown	Lats	Biceps	Cable	weight_reps	
+rowing_machine	Rowing Machine	Cardio	Biceps	Machine	distance_duration	
+running	Running	Cardio		None	distance_duration	
+russian_twist_bodyweight	Russian Twist (Bodyweight)	Abdominals		None	reps_only	
+russian_twist	Russian Twist (Weighted)	Abdominals		Plate	weight_reps	Russian Twist
+scapular_pull_ups	Scapular Pull Ups	Upper Back	Biceps	None	reps_only	
+seated_cable_row_bar_grip	Seated Cable Row - Bar Grip	Upper Back	Biceps	Cable	weight_reps	
+seated_cable_row_bar_wide_grip	Seated Cable Row - Bar Wide Grip	Upper Back	Biceps	Cable	weight_reps	
+seated_cable_row	Seated Cable Row - V Grip (Cable)	Upper Back	Biceps	Cable	weight_reps	Seated Cable Row
+seated_calf_raise	Seated Calf Raise	Calves		Machine	weight_reps	
+seated_chest_flys_cable	Seated Chest Flys (Cable)	Chest	Shoulders	Cable	weight_reps	
+seated_dip_machine	Seated Dip Machine	Triceps		Machine	weight_reps	
+seated_incline_curl_dumbbell	Seated Incline Curl (Dumbbell)	Biceps	Forearms	Dumbbell	weight_reps	
+seated_lateral_raise_dumbbell	Seated Lateral Raise (Dumbbell)	Shoulders	Traps	Dumbbell	weight_reps	
+seated_leg_curl_machine	Seated Leg Curl (Machine)	Hamstrings	Calves	Machine	weight_reps	
+seated_overhead_press_barbell	Seated Overhead Press (Barbell)	Shoulders	Triceps	Barbell	weight_reps	
+seated_overhead_press_dumbbell	Seated Overhead Press (Dumbbell)	Shoulders	Triceps	Dumbbell	weight_reps	
+seated_palms_up_wrist_curl	Seated Palms Up Wrist Curl	Forearms		Dumbbell	weight_reps	
+seated_row_machine	Seated Row (Machine)	Upper Back	Biceps	Machine	weight_reps	
+seated_shoulder_press_machine	Seated Shoulder Press (Machine)	Shoulders	Triceps	Machine	weight_reps	
+seated_triceps_press	Seated Triceps Press	Triceps		Machine	weight_reps	
+seated_wrist_extension_barbell	Seated Wrist Extension (Barbell)	Forearms		Barbell	weight_reps	
+dumbbell_shoulder_press	Shoulder Press (Dumbbell)	Shoulders	Triceps	Dumbbell	weight_reps	Dumbbell Shoulder Press
+shoulder_press_machine_plates	Shoulder Press (Machine Plates)	Shoulders	Triceps	Machine	weight_reps	
+shoulder_taps	Shoulder Taps	Shoulders	Abdominals	None	reps_only	
+shrug	Shrug (Barbell)	Traps	Neck	Barbell	weight_reps	Shrug
+shrug_cable	Shrug (Cable)	Traps	Neck	Cable	weight_reps	
+shrug_dumbbell	Shrug (Dumbbell)	Traps	Neck	Dumbbell	weight_reps	
+shrug_machine	Shrug (Machine)	Traps	Neck	Machine	weight_reps	
+shrug_smith_machine	Shrug (Smith Machine)	Traps	Neck	Smith Machine	weight_reps	
+side_bend	Side Bend	Abdominals		None	reps_only	
+side_bend_dumbbell	Side Bend (Dumbbell)	Abdominals		Dumbbell	weight_reps	
+side_plank	Side Plank	Abdominals		None	duration	
+single_arm_cable_crossover	Single Arm Cable Crossover	Chest	Shoulders	Cable	weight_reps	
+single_arm_cable_row	Single Arm Cable Row	Upper Back	Biceps	Cable	weight_reps	
+single_arm_curl_cable	Single Arm Curl (Cable)	Biceps	Forearms	Cable	weight_reps	
+single_arm_landmine_press_barbell	Single Arm Landmine Press (Barbell)	Shoulders	Triceps	Barbell	weight_reps	
+single_arm_lat_pulldown	Single Arm Lat Pulldown	Lats	Biceps	Cable	weight_reps	
+single_arm_lateral_raise_cable	Single Arm Lateral Raise (Cable)	Shoulders	Traps	Cable	weight_reps	
+single_arm_tricep_extension_dumbbell	Single Arm Tricep Extension (Dumbbell)	Triceps		Dumbbell	weight_reps	
+single_arm_triceps_pushdown_cable	Single Arm Triceps Pushdown (Cable)	Triceps		Cable	weight_reps	
+single_leg_extensions	Single Leg Extensions	Quadriceps		Machine	weight_reps	
+single_leg_glute_bridge	Single Leg Glute Bridge	Glutes	Hamstrings	None	reps_only	
+single_leg_hip_thrust	Single Leg Hip Thrust	Glutes	Hamstrings	None	reps_only	
+single_leg_hip_thrust_dumbbell	Single Leg Hip Thrust (Dumbbell)	Glutes	Hamstrings	Dumbbell	weight_reps	
+single_leg_press_machine	Single Leg Press (Machine)	Quadriceps	Glutes, Hamstrings	Machine	weight_reps	
+single_leg_romanian_deadlift_barbell	Single Leg Romanian Deadlift (Barbell)	Hamstrings	Glutes	Barbell	weight_reps	
+single_leg_romanian_deadlift_dumbbell	Single Leg Romanian Deadlift (Dumbbell)	Hamstrings	Glutes	Dumbbell	weight_reps	
+single_leg_standing_calf_raise	Single Leg Standing Calf Raise	Calves		None	reps_only	
+single_leg_standing_calf_raise_barbell	Single Leg Standing Calf Raise (Barbell)	Calves		Barbell	weight_reps	
+single_leg_standing_calf_raise_dumbbell	Single Leg Standing Calf Raise (Dumbbell)	Calves		Dumbbell	weight_reps	
+single_leg_standing_calf_raise_machine	Single Leg Standing Calf Raise (Machine)	Calves		Machine	weight_reps	
+sissy_squat_weighted	Sissy Squat (Weighted)	Quadriceps	Glutes, Hamstrings	None	weight_reps	
+sit_up	Sit Up	Abdominals	Hip Flexors	None	reps_only	
+sit_up_weighted	Sit Up (Weighted)	Abdominals	Hip Flexors	None	weight_reps	
+skating	Skating	Cardio		None	distance_duration	
+skiing	Skiing	Cardio		None	distance_duration	
+skull_crusher	Skullcrusher (Barbell)	Triceps		Barbell	weight_reps	Skull Crusher
+skullcrusher_dumbbell	Skullcrusher (Dumbbell)	Triceps		Dumbbell	weight_reps	
+sled_pull	Sled Pull	Full Body		Other	weight_distance	
+sled_push	Sled Push	Full Body		Other	weight_distance	
+snatch	Snatch	Full Body	Glutes, Hamstrings, Shoulders	Barbell	weight_reps	
+snowboarding	Snowboarding	Cardio		None	distance_duration	
+spider_curl_barbell	Spider Curl (Barbell)	Biceps	Forearms	Barbell	weight_reps	
+spider_curl_dumbbell	Spider Curl (Dumbbell)	Biceps	Forearms	Dumbbell	weight_reps	
+spiderman	Spiderman	Abdominals		None	reps_only	
+spinning	Spinning	Cardio		Machine	distance_duration	
+split_jerk	Split Jerk	Full Body	Glutes, Hamstrings, Shoulders	Barbell	weight_reps	
+split_squat_dumbbell	Split Squat (Dumbbell)	Quadriceps	Glutes, Hamstrings	Dumbbell	weight_reps	
+sprints	Sprints	Cardio		None	distance_duration	
+squat_band	Squat (Band)	Quadriceps	Hamstrings, Glutes	Resistance Band	reps_only	
+squat	Squat (Barbell)	Quadriceps	Hamstrings, Glutes	Barbell	weight_reps	Squat
+squat_bodyweight	Squat (Bodyweight)	Quadriceps	Hamstrings, Glutes	None	reps_only	
+squat_dumbbell	Squat (Dumbbell)	Quadriceps	Hamstrings, Glutes	Dumbbell	weight_reps	
+squat_machine	Squat (Machine)	Quadriceps	Hamstrings, Glutes	Machine	weight_reps	
+squat_smith_machine	Squat (Smith Machine)	Quadriceps	Hamstrings, Glutes	Smith Machine	weight_reps	
+squat_suspension	Squat (Suspension)	Quadriceps	Glutes, Hamstrings	Suspension Band	reps_only	
+squat_row	Squat Row	Full Body	Biceps	Machine	weight_reps	
+stair_machine	Stair Machine	Cardio		Machine	duration	
+standing_cable_glute_kickbacks	Standing Cable Glute Kickbacks	Glutes	Hamstrings	Cable	weight_reps	
+standing_calf_raise	Standing Calf Raise	Calves		None	reps_only	
+standing_calf_raise_barbell	Standing Calf Raise (Barbell)	Calves		Barbell	weight_reps	
+standing_calf_raise_dumbbell	Standing Calf Raise (Dumbbell)	Calves		Dumbbell	weight_reps	
+calf_raise	Standing Calf Raise (Machine)	Calves		Machine	weight_reps	Calf Raise
+standing_calf_raise_smith_machine	Standing Calf Raise (Smith Machine)	Calves		Smith Machine	weight_reps	
+standing_leg_curls	Standing Leg Curls	Hamstrings	Calves	Machine	weight_reps	
+standing_military_press_barbell	Standing Military Press (Barbell)	Shoulders	Triceps	Barbell	weight_reps	
+step_up	Step Up	Quadriceps	Glutes, Hamstrings	Other	reps_only	
+sternum_pull_up_gironda	Sternum Pull Up (Gironda)	Lats	Biceps	None	reps_only	
+straight_arm_lat_pulldown_cable	Straight Arm Lat Pulldown (Cable)	Lats	Biceps	Cable	weight_reps	
+straight_leg_deadlift	Straight Leg Deadlift	Hamstrings	Glutes	Barbell	weight_reps	
+stretching	Stretching	Other		None	duration	
+suitcase_carry_dumbbell	Suitcase Carry (Dumbbell)	Abdominals	Forearms, Traps	Dumbbell	weight_distance	
+sumo_deadlift	Sumo Deadlift	Hamstrings	Quadriceps, Lower Back, Glutes	Barbell	weight_reps	
+sumo_squat	Sumo Squat	Quadriceps	Glutes, Hamstrings	None	reps_only	
+sumo_squat_barbell	Sumo Squat (Barbell)	Quadriceps	Hamstrings, Glutes	Barbell	weight_reps	
+sumo_squat_dumbbell	Sumo Squat (Dumbbell)	Quadriceps	Glutes, Hamstrings	Dumbbell	weight_reps	
+sumo_squat_kettlebell	Sumo Squat (Kettlebell)	Quadriceps	Glutes, Hamstrings	Kettlebell	weight_reps	
+superman	Superman	Lower Back	Glutes, Hamstrings	None	reps_only	
+swimming	Swimming	Cardio		None	distance_duration	
+t_bar_row	T Bar Row	Upper Back	Biceps	Barbell	weight_reps	T-Bar Row
+thruster_barbell	Thruster (Barbell)	Full Body	Glutes, Hamstrings, Shoulders	Barbell	weight_reps	
+thruster_kettlebell	Thruster (Kettlebell)	Full Body	Glutes, Hamstrings, Shoulders	Kettlebell	weight_reps	
+toe_touch	Toe Touch	Abdominals		None	reps_only	
+toes_to_bar	Toes to Bar	Abdominals	Hip Flexors	None	reps_only	
+torso_rotation	Torso Rotation	Abdominals		Machine	weight_reps	
+treadmill	Treadmill	Cardio		Machine	distance_duration	
+triceps_dip	Triceps Dip	Triceps		None	reps_only	
+triceps_dip_assisted	Triceps Dip (Assisted)	Triceps		Machine	assisted_bodyweight	
+triceps_dip_weighted	Triceps Dip (Weighted)	Triceps		Plate	weighted_bodyweight	
+triceps_extension_barbell	Triceps Extension (Barbell)	Triceps		Barbell	weight_reps	
+triceps_extension_cable	Triceps Extension (Cable)	Triceps		Cable	weight_reps	
+overhead_tricep_extension	Triceps Extension (Dumbbell)	Triceps		Dumbbell	weight_reps	Overhead Tricep Extension
+triceps_extension_machine	Triceps Extension (Machine)	Triceps		Machine	weight_reps	
+triceps_extension_suspension	Triceps Extension (Suspension)	Triceps		Suspension Band	reps_only	
+triceps_kickback_cable	Triceps Kickback (Cable)	Triceps		Cable	weight_reps	
+triceps_kickback_dumbbell	Triceps Kickback (Dumbbell)	Triceps		Dumbbell	weight_reps	
+triceps_pressdown	Triceps Pressdown	Triceps		Cable	weight_reps	
+tricep_pushdown	Triceps Pushdown	Triceps		Cable	weight_reps	Tricep Pushdown
+triceps_rope_pushdown	Triceps Rope Pushdown	Triceps		Cable	weight_reps	
+upright_row_barbell	Upright Row (Barbell)	Traps	Upper Back, Shoulders	Barbell	weight_reps	
+upright_row_cable	Upright Row (Cable)	Shoulders	Biceps	Cable	weight_reps	
+upright_row_dumbbell	Upright Row (Dumbbell)	Shoulders	Biceps	Dumbbell	weight_reps	
+v_up	V Up	Abdominals	Hip Flexors	None	reps_only	
+walking	Walking	Cardio		None	distance_duration	
+walking_lunge	Walking Lunge	Quadriceps	Glutes, Hamstrings	None	reps_only	
+walking_lunge_dumbbell	Walking Lunge (Dumbbell)	Quadriceps	Glutes, Hamstrings	Dumbbell	weight_reps	
+wall_ball	Wall Ball	Full Body		Other	weight_reps	
+wall_sit	Wall Sit	Quadriceps		Other	duration	
+wall_sit_weighted	Wall Sit (Weighted)	Quadriceps	Glutes	Plate	duration	
+warm_up	Warm Up	Full Body		None	duration	
+wide_pull_up	Wide Pull Up	Lats	Biceps	None	reps_only	
+wrist_roller	Wrist Roller	Forearms		Machine	weight_reps	
+yoga	Yoga	Full Body		None	duration	
+zercher_squat	Zercher Squat	Quadriceps	Hamstrings, Glutes	Barbell	weight_reps	
+zottman_curl_dumbbell	Zottman Curl (Dumbbell)	Biceps	Forearms	Dumbbell	weight_reps	

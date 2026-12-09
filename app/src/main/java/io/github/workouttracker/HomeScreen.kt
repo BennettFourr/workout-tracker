@@ -11,6 +11,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -198,7 +200,7 @@ private fun HistoryTab(nav: Nav, padding: PaddingValues) {
                     Text(fmtDate(w.start), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Row(Modifier.padding(vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(20.dp)) {
                         Stat("Time", fmtDuration(w.end - w.start))
-                        Stat("Volume", "${fmtNum(kgToDisplay(w.volumeKg, lb).let { Math.round(it).toDouble() })} ${unit(lb)}")
+                        Stat("Volume", "${fmtNum(kgToDisplay(Store.volumeKg(w), lb).let { Math.round(it).toDouble() })} ${unit(lb)}")
                         Stat("Sets", w.setCount.toString())
                     }
                     w.exercises.forEach { e ->
@@ -222,30 +224,34 @@ fun Stat(label: String, value: String) {
 
 @Composable
 private fun ExercisesTab(nav: Nav, padding: PaddingValues) {
-    var query by remember { mutableStateOf("") }
-    val list = Store.data.exercises
-        .filter { query.isBlank() || it.name.contains(query.trim(), ignoreCase = true) || it.muscle.contains(query.trim(), ignoreCase = true) }
-        .sortedWith(compareBy({ it.muscle }, { it.name }))
+    val filters = rememberExerciseFilters()
+    val list = filteredExercises(filters, sortByMuscle = true)
+    val workouts = Store.data.workouts
+    // How many workouts each exercise appears in, counted once rather than per row.
+    val counts = remember(workouts) {
+        HashMap<String, Int>().apply { workouts.forEach { w -> w.exercises.map { it.exerciseId }.toSet().forEach { merge(it, 1, Int::plus) } } }
+    }
     LazyColumn(contentPadding = padding) {
-        item {
-            OutlinedTextField(
-                value = query, onValueChange = { query = it }, singleLine = true,
-                leadingIcon = { Icon(Icons.Default.Search, null) },
-                placeholder = { Text("Search exercises") },
-                modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp),
+        item(key = "filters") {
+            ExerciseFilterBar(filters, Modifier.fillMaxWidth().padding(bottom = 4.dp))
+            Text(
+                "${list.size} exercise${if (list.size == 1) "" else "s"}",
+                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
+        if (list.isEmpty()) item(key = "empty") { EmptyHint("No exercises match. Tap + to create one.") }
         var lastMuscle = ""
         list.forEach { ex ->
             if (ex.muscle != lastMuscle) {
                 lastMuscle = ex.muscle
-                item(key = "h_" + ex.muscle) { SectionLabel(ex.muscle) }
+                item(key = "h_" + ex.muscle, contentType = "header") { SectionLabel(ex.muscle) }
             }
-            item(key = ex.id) {
-                val times = Store.data.workouts.count { w -> w.exercises.any { it.exerciseId == ex.id } }
+            item(key = ex.id, contentType = "exercise") {
+                val times = counts[ex.id] ?: 0
+                val used = if (times == 0) "" else " · logged in $times workout${if (times == 1) "" else "s"}"
                 ListItem(
                     headlineContent = { Text(ex.name) },
-                    supportingContent = { Text(if (times == 0) "Not logged yet" else "Logged in $times workout${if (times == 1) "" else "s"}") },
+                    supportingContent = { Text(equipmentLabel(ex.equipment) + (if (ex.custom) " · custom" else "") + used) },
                     modifier = Modifier.clickable { nav.go(Screen.ExerciseDetail(ex.id)) },
                 )
             }
@@ -253,29 +259,38 @@ private fun ExercisesTab(nav: Nav, padding: PaddingValues) {
     }
 }
 
-val muscleGroups = listOf("Chest", "Back", "Legs", "Shoulders", "Arms", "Core", "Cardio", "Other")
-
 @Composable
 fun NewExerciseDialog(initialName: String, onDismiss: () -> Unit, onCreated: (Exercise) -> Unit) {
     var name by remember { mutableStateOf(initialName) }
     var muscle by remember { mutableStateOf("Other") }
+    var equipment by remember { mutableStateOf("None") }
+    var type by remember { mutableStateOf(ExerciseType.WEIGHT_REPS) }
     val exists = Store.data.exercises.any { it.name.equals(name.trim(), ignoreCase = true) }
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text("New exercise") },
         text = {
-            Column {
+            Column(Modifier.verticalScroll(rememberScrollState())) {
                 OutlinedTextField(
                     value = name, onValueChange = { name = it }, singleLine = true, label = { Text("Name") },
                     isError = exists, supportingText = { if (exists) Text("An exercise with this name exists") },
                 )
+                Text("Primary muscle", style = MaterialTheme.typography.labelLarge)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    muscleGroups.forEach { m -> FilterChip(selected = muscle == m, onClick = { muscle = m }, label = { Text(m) }) }
+                    muscleOrder.forEach { m -> FilterChip(selected = muscle == m, onClick = { muscle = m }, label = { Text(m) }) }
+                }
+                Text("Equipment", style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(top = 8.dp))
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    equipmentOrder.forEach { e -> FilterChip(selected = equipment == e, onClick = { equipment = e }, label = { Text(equipmentLabel(e)) }) }
+                }
+                Text("What you log", style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(top = 8.dp))
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    ExerciseType.entries.forEach { t -> FilterChip(selected = type == t, onClick = { type = t }, label = { Text(t.label) }) }
                 }
             }
         },
         confirmButton = {
-            TextButton(enabled = name.isNotBlank() && !exists, onClick = { onCreated(Store.addExercise(name, muscle)) }) { Text("Create") }
+            TextButton(enabled = name.isNotBlank() && !exists, onClick = { onCreated(Store.addExercise(name, muscle, equipment, type)) }) { Text("Create") }
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
     )
@@ -302,7 +317,7 @@ private fun SettingsTab(padding: PaddingValues) {
         if (uri == null) return@rememberLauncherForActivityResult
         try {
             val text = ctx.contentResolver.openInputStream(uri)!!.use { it.readBytes().decodeToString() }
-            pendingImport = parseAppData(JSONObject(text))
+            pendingImport = parseAppData(JSONObject(text), Store.library)
         } catch (e: Exception) {
             Toast.makeText(ctx, "Import failed: ${e.message}", Toast.LENGTH_LONG).show()
         }

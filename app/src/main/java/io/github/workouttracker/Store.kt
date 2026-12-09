@@ -18,11 +18,17 @@ object Store {
     var data by mutableStateOf(AppData())
         private set
 
+    /** The bundled exercise library (assets/exercises.json). */
+    var library: List<Exercise> = emptyList()
+        private set
+
     private var file: File? = null
     private val pending = Channel<AppData>(Channel.CONFLATED)
 
     fun init(context: Context) {
         if (file != null) return
+        library = context.assets.open("exercises.json").use { parseLibrary(it.readBytes().decodeToString()) }
+        data = AppData(exercises = library)
         val f = File(context.filesDir, "workouts.json")
         // Earliest builds used a different file name.
         val legacy = File(context.filesDir, "ironlog.json")
@@ -30,7 +36,7 @@ object Store {
         file = f
         if (f.exists()) {
             try {
-                data = parseAppData(JSONObject(f.readText()))
+                data = parseAppData(JSONObject(f.readText()), library)
             } catch (e: Exception) {
                 Log.e("WorkoutTracker", "Could not read data file; keeping a copy", e)
                 f.copyTo(File(context.filesDir, "workouts-corrupt-${System.currentTimeMillis()}.json"))
@@ -52,15 +58,28 @@ object Store {
 
     fun replaceAll(newData: AppData) = update { newData }
 
-    fun exercise(id: String): Exercise =
-        data.exercises.firstOrNull { it.id == id } ?: Exercise(id, "Unknown exercise", "Other")
+    private var indexedList: List<Exercise>? = null
+    private var index: Map<String, Exercise> = emptyMap()
+
+    fun exercise(id: String): Exercise {
+        val list = data.exercises
+        if (list !== indexedList) {
+            index = list.associateBy { it.id }
+            indexedList = list
+        }
+        return index[id] ?: Exercise(id, "Unknown exercise", "Other")
+    }
+
+    fun typeOf(id: String): ExerciseType = exercise(id).type
+
+    fun volumeKg(w: Workout): Double = w.volumeKg(::typeOf)
 
     /** Sets from the most recent finished workout containing this exercise. */
     fun lastSets(exerciseId: String): List<LoggedSet>? =
         data.workouts.firstNotNullOfOrNull { w -> w.exercises.firstOrNull { it.exerciseId == exerciseId }?.sets }
 
-    fun addExercise(name: String, muscle: String): Exercise {
-        val ex = Exercise("custom_" + newId(), name.trim(), muscle, custom = true)
+    fun addExercise(name: String, muscle: String, equipment: String, type: ExerciseType): Exercise {
+        val ex = Exercise("custom_" + newId(), name.trim(), muscle, custom = true, equipment = equipment, type = type)
         update { it.copy(exercises = it.exercises + ex) }
         return ex
     }
@@ -85,7 +104,8 @@ object Store {
     fun startFromWorkout(w: Workout) {
         val lb = data.settings.useLb
         startWorkout(w.name, w.exercises.map { e ->
-            DraftExercise(e.exerciseId, e.sets.map { DraftSet(fmtWeight(it.weightKg, lb), it.reps.toString()) })
+            val t = typeOf(e.exerciseId)
+            DraftExercise(e.exerciseId, e.sets.map { loggedToDraft(it, t, lb) })
         })
     }
 
@@ -97,10 +117,8 @@ object Store {
     fun finishDraft(): Boolean {
         val d = data.draft ?: return false
         val exercises = d.exercises.mapNotNull { de ->
-            val sets = de.sets.filter { it.done }.mapNotNull { s ->
-                val reps = s.reps.toIntOrNull() ?: return@mapNotNull null
-                LoggedSet(displayToKg(parseNum(s.weight) ?: 0.0, d.useLb), reps)
-            }
+            val type = typeOf(de.exerciseId)
+            val sets = de.sets.filter { it.done }.mapNotNull { s -> draftToLogged(s, type, d.useLb) }
             if (sets.isEmpty()) null else LoggedExercise(de.exerciseId, sets)
         }
         if (exercises.isEmpty()) return false

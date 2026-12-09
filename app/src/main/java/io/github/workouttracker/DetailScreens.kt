@@ -6,6 +6,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -99,7 +100,7 @@ fun RoutineEditorScreen(nav: Nav, id: String?) {
             itemsIndexed(ids, key = { i, e -> "$i-$e" }) { i, exId ->
                 ListItem(
                     headlineContent = { Text(Store.exercise(exId).name) },
-                    supportingContent = { Text(Store.exercise(exId).muscle) },
+                    supportingContent = { Text(exerciseSubtitle(Store.exercise(exId))) },
                     trailingContent = {
                         Row {
                             IconButton(enabled = i > 0, onClick = { ids.add(i - 1, ids.removeAt(i)) }) { Icon(Icons.Default.KeyboardArrowUp, "Move up") }
@@ -142,20 +143,21 @@ fun WorkoutDetailScreen(nav: Nav, id: String) {
                 Text(fmtDate(w.start), color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Row(Modifier.padding(vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(24.dp)) {
                     Stat("Time", fmtDuration(w.end - w.start))
-                    Stat("Volume", "${Math.round(kgToDisplay(w.volumeKg, lb))} ${unit(lb)}")
+                    Stat("Volume", "${Math.round(kgToDisplay(Store.volumeKg(w), lb))} ${unit(lb)}")
                     Stat("Sets", w.setCount.toString())
                 }
             }
             items(w.exercises) { e ->
-                val best = e.sets.maxByOrNull { e1rm(it) }
+                val type = Store.typeOf(e.exerciseId)
+                val best = e.sets.maxByOrNull { setScore(it, type) }
                 Card(Modifier.fillMaxWidth().clickable { nav.go(Screen.ExerciseDetail(e.exerciseId)) }) {
                     Column(Modifier.padding(16.dp)) {
                         Text(Store.exercise(e.exerciseId).name, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
                         e.sets.forEachIndexed { i, s ->
                             Row {
                                 Text("${i + 1}", modifier = Modifier.padding(end = 16.dp), color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                Text("${fmtWeight(s.weightKg, lb)} ${unit(lb)} × ${s.reps}", modifier = Modifier.weight(1f))
-                                if (s == best && s.weightKg > 0) Text("best", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.tertiary)
+                                Text(fmtSet(s, type, lb), modifier = Modifier.weight(1f))
+                                if (e.sets.size > 1 && s === best && setScore(s, type) > 0) Text("best", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.tertiary)
                             }
                         }
                     }
@@ -212,38 +214,34 @@ fun ExerciseDetailScreen(nav: Nav, id: String) {
         }
     }) { pad ->
         LazyColumn(contentPadding = pad.withSides(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            item { Text(ex.muscle + if (ex.custom) " · custom" else "", color = MaterialTheme.colorScheme.onSurfaceVariant) }
+            item {
+                Text(exerciseSubtitle(ex), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                if (ex.secondary.isNotEmpty()) Text("Also works: " + ex.secondary.joinToString(", "), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(ex.type.label, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
             if (sessions.isEmpty()) {
                 item { EmptyHint("No sets logged for this exercise yet.") }
             } else {
                 item {
-                    val heaviest = allSets.maxOf { it.weightKg }
-                    val bestE1rm = allSets.maxOf { e1rm(it) }
-                    val bestSet = allSets.maxByOrNull { it.weightKg * it.reps }!!
                     Card(Modifier.fillMaxWidth()) {
                         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                             Text("Personal records", style = MaterialTheme.typography.titleMedium)
-                            Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
-                                Stat("Heaviest", "${fmtWeight(heaviest, lb)} ${unit(lb)}")
-                                Stat("Est. 1 rep max", "${fmtNum(Math.round(kgToDisplay(bestE1rm, lb) * 2) / 2.0)} ${unit(lb)}")
-                            }
-                            Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
-                                Stat("Best set", "${fmtWeight(bestSet.weightKg, lb)} × ${bestSet.reps}")
-                                Stat("Most reps", "${allSets.maxOf { it.reps }}")
-                                Stat("Workouts", "${sessions.size}")
+                            FlowRow(horizontalArrangement = Arrangement.spacedBy(24.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                                records(allSets, sessions.size, ex.type, lb).forEach { (label, value) -> Stat(label, value) }
                             }
                         }
                     }
                 }
-                if (sessions.size >= 2 && allSets.any { it.weightKg > 0 }) item {
+                val (chartTitle, metric) = chartMetric(ex.type, lb)
+                val pts = sessions.map { (_, sets) -> metric(sets) }
+                if (pts.size >= 2 && pts.any { it > 0 }) item {
                     Card(Modifier.fillMaxWidth()) {
                         Column(Modifier.padding(16.dp)) {
-                            Text("Estimated 1 rep max over time (${unit(lb)})", style = MaterialTheme.typography.titleSmall)
-                            val pts = sessions.map { (_, sets) -> kgToDisplay(sets.maxOf { e1rm(it) }, lb) }
+                            Text("$chartTitle over time", style = MaterialTheme.typography.titleSmall)
                             Row(Modifier.padding(top = 8.dp)) {
                                 Column(Modifier.height(160.dp), verticalArrangement = Arrangement.SpaceBetween) {
-                                    Text(fmtNum(Math.round(pts.max()).toDouble()), style = MaterialTheme.typography.labelSmall)
-                                    Text(fmtNum(Math.round(pts.min()).toDouble()), style = MaterialTheme.typography.labelSmall)
+                                    Text(fmtNum(Math.round(pts.max() * 10) / 10.0), style = MaterialTheme.typography.labelSmall)
+                                    Text(fmtNum(Math.round(pts.min() * 10) / 10.0), style = MaterialTheme.typography.labelSmall)
                                 }
                                 LineChart(pts, Modifier.fillMaxWidth().height(160.dp).padding(start = 8.dp))
                             }
@@ -259,7 +257,7 @@ fun ExerciseDetailScreen(nav: Nav, id: String) {
                     Card(Modifier.fillMaxWidth().clickable { nav.go(Screen.WorkoutDetail(w.id)) }) {
                         Column(Modifier.padding(12.dp)) {
                             Text("${w.name} · ${fmtDate(w.start)}", style = MaterialTheme.typography.labelLarge)
-                            Text(sets.joinToString("   ") { "${fmtWeight(it.weightKg, lb)}×${it.reps}" }, style = MaterialTheme.typography.bodyMedium)
+                            Text(sets.joinToString("   ") { fmtSet(it, ex.type, lb) }, style = MaterialTheme.typography.bodyMedium)
                         }
                     }
                 }
@@ -305,12 +303,11 @@ private fun LineChart(points: List<Double>, modifier: Modifier) {
 
 @Composable
 fun ExercisePicker(onDismiss: () -> Unit, onPick: (List<String>) -> Unit) {
-    var query by remember { mutableStateOf("") }
+    val filters = rememberExerciseFilters()
+    val query = filters.query
     val picked = remember { mutableStateListOf<String>() }
     var creating by remember { mutableStateOf(false) }
-    val list = Store.data.exercises
-        .filter { query.isBlank() || it.name.contains(query.trim(), ignoreCase = true) || it.muscle.contains(query.trim(), ignoreCase = true) }
-        .sortedBy { it.name }
+    val list = filteredExercises(filters, sortByMuscle = false)
 
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(Modifier.fillMaxSize()) {
@@ -324,13 +321,9 @@ fun ExercisePicker(onDismiss: () -> Unit, onPick: (List<String>) -> Unit) {
                         }
                     },
                 )
-                OutlinedTextField(
-                    value = query, onValueChange = { query = it }, singleLine = true,
-                    leadingIcon = { Icon(Icons.Default.Search, null) }, placeholder = { Text("Search") },
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
-                )
+                ExerciseFilterBar(filters, Modifier.fillMaxWidth().padding(horizontal = 16.dp), placeholder = "Search")
                 LazyColumn(Modifier.weight(1f)) {
-                    if (query.isNotBlank() && list.none { it.name.equals(query.trim(), ignoreCase = true) }) item {
+                    if (query.isNotBlank() && Store.data.exercises.none { it.name.equals(query.trim(), ignoreCase = true) }) item(key = "create") {
                         ListItem(
                             headlineContent = { Text("Create “${query.trim()}”") },
                             leadingContent = { Icon(Icons.Default.Add, null) },
@@ -341,7 +334,7 @@ fun ExercisePicker(onDismiss: () -> Unit, onPick: (List<String>) -> Unit) {
                         val on = ex.id in picked
                         ListItem(
                             headlineContent = { Text(ex.name) },
-                            supportingContent = { Text(ex.muscle) },
+                            supportingContent = { Text(exerciseSubtitle(ex)) },
                             trailingContent = { Checkbox(checked = on, onCheckedChange = null) },
                             modifier = Modifier.clickable { if (on) picked.remove(ex.id) else picked.add(ex.id) },
                         )
@@ -352,7 +345,7 @@ fun ExercisePicker(onDismiss: () -> Unit, onPick: (List<String>) -> Unit) {
     }
     if (creating) NewExerciseDialog(query.trim(), onDismiss = { creating = false }) { ex ->
         creating = false
-        query = ""
+        filters.query = ""
         picked.add(ex.id)
     }
 }
